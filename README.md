@@ -29,9 +29,9 @@ Built with Laravel 12, MySQL and a small Python engine. Made for XAMPP on Window
 
 You need [XAMPP with PHP 8.2](https://www.apachefriends.org/) and [64-bit Python 3.10 to 3.13](https://www.python.org/downloads/).
 
-1. Download `amarchobi-v1.1.0.zip` from [**Releases**](../../releases/latest) and unzip it. Laravel is already inside, so you do not need Composer.
+1. Press the green **Code** button above, choose **Download ZIP**, and unzip it, for example to `C:\amarchobi`.
 2. Start **MySQL** in the XAMPP control panel.
-3. Double-click **`setup.bat`**. It installs the engine, creates the database and asks for your admin email and password.
+3. Double-click **`setup.bat`**. It downloads Laravel and the engine's packages, creates the database and asks for your admin email and password.
 4. Double-click **`start.bat`**. The site opens at <http://localhost:8000>
 
 | | |
@@ -43,19 +43,6 @@ You need [XAMPP with PHP 8.2](https://www.apachefriends.org/) and [64-bit Python
 If setup says ZIP support is off, open `C:\xampp\php\php.ini`, change `;extension=zip` to `extension=zip`, save, and run `setup.bat` again.
 
 `start.bat` runs a private copy of XAMPP's Apache on port 8000. Your other XAMPP sites and settings are not changed.
-
-<details>
-<summary><b>Install from the source code</b></summary>
-
-Needs [Composer](https://getcomposer.org/). `setup.bat` runs it for you.
-
-```bash
-git clone https://github.com/mohiburrifat/amarchobi.git
-cd amarchobi
-setup.bat
-start.bat
-```
-</details>
 
 <details>
 <summary><b>Install on Linux</b></summary>

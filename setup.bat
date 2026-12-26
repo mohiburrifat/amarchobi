@@ -10,14 +10,14 @@ if errorlevel 1 (
   goto end
 )
 if not exist "vendor\autoload.php" (
-  echo Laravel is not in this folder. Installing it with Composer.
-  where composer >nul 2>nul || (
-    echo Composer was not found. The easiest way is to download the ready ZIP from the Releases page on GitHub.
-    goto end
-  )
-  call composer install --no-dev --optimize-autoloader
+  echo Downloading Laravel. This happens only once.
+  if not exist "composer.phar" curl -fL -o composer.phar https://getcomposer.org/download/latest-stable/composer.phar
+  "%PHP%" -d extension=zip composer.phar install --no-dev --optimize-autoloader --no-interaction
 )
-if not exist "vendor\autoload.php" goto end
+if not exist "vendor\autoload.php" (
+  echo Laravel did not download. Check the internet connection and run setup.bat again.
+  goto end
+)
 echo Setting up the photo engine. This takes a few minutes the first time.
 if not exist "engine\.venv\Scripts\python.exe" (
   py -3 -m venv engine\.venv 2>nul || python -m venv engine\.venv
