@@ -1,0 +1,4 @@
+# The site is served from the public folder. Everything else, including .env and photos, stays closed
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
