@@ -11,7 +11,7 @@ if not exist ".env" (
 )
 netstat -ano | findstr /r /c:":8000 .*LISTENING" >nul
 if not errorlevel 1 (
-  echo AmarChobi is already running.
+  echo Port 8000 is already in use, so AmarChobi is probably running. To restart it, run stop.bat first.
   goto open
 )
 
@@ -25,9 +25,9 @@ if errorlevel 1 (
 rem Settings are read once here. After a change in .env run stop.bat and start.bat
 "%PHP%" artisan config:cache >nul
 
-start "AmarChobi site" /min cmd /c site.bat
-start "AmarChobi worker" /min cmd /c worker.bat
-start "AmarChobi tidy" /min "%PHP%" artisan schedule:work
+start "AmarChobi site" /min cmd /c "%~dp0site.bat"
+start "AmarChobi worker" /min cmd /c "%~dp0worker.bat"
+start "AmarChobi tidy" /min cmd /c "%~dp0tidy.bat"
 
 echo Starting
 for /l %%i in (1,1,20) do (

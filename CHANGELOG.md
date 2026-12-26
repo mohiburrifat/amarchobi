@@ -13,7 +13,7 @@
 - Downloads can be paused and resumed, and may be larger than 4 GB
 - Several photos are cleaned at the same time
 - The engine's memory use no longer grows with the number of photos
-- `stop.bat`
+- `stop.bat` closes everything the app started
 
 ## 1.0.0
 
