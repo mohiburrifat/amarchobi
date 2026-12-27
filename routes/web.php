@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(LogVisit::class)->group(function () {
     Route::get('/', [BatchController::class, 'home'])->name('home');
     Route::view('/privacy', 'privacy')->name('privacy');
+    Route::view('/about', 'about')->name('about');
     Route::get('/b/{batch}', [BatchController::class, 'show'])->name('batch.show');
 });
 

@@ -12,7 +12,7 @@
   <div class="stat"><dt>Visitors today</dt><dd><b>{{ number_format($today) }}</b><span>{{ number_format($yesterday) }} all day yesterday</span></dd></div>
   <div class="stat"><dt>Sets started</dt><dd><b>{{ number_format($sets) }}</b><span>last 7 days</span></dd></div>
   <div class="stat"><dt>Photos cleaned</dt><dd><b>{{ number_format($cleaned) }}</b><span>last 7 days</span></dd></div>
-  <div class="stat"><dt>Originals on disk</dt><dd><b>{{ Number::fileSize($stored) }}</b><span>deleted after {{ config('amarchobi.keep_hours') }} hours</span></dd></div>
+  <div class="stat"><dt>Originals on disk</dt><dd><b>{{ App\Services\Bytes::say($stored) }}</b><span>deleted after {{ config('amarchobi.keep_hours') }} hours</span></dd></div>
 </dl>
 <div class="two">
   <section class="block"><h2>Visitors per day</h2>

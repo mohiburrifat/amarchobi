@@ -21,18 +21,41 @@ export async function send(url, { method = 'POST', json, form, signal } = {}) {
   return data;
 }
 
-// A loop drawn by hand, stretched around whatever it circles
-export function ring(box) {
-  const p = Math.min(.02, box.h * .25);
-  const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  el.setAttribute('class', 'ring');
-  el.setAttribute('viewBox', '0 0 100 100');
-  el.setAttribute('preserveAspectRatio', 'none');
+// A marked area on a photo. It only ever means "a logo is here".
+// The corners are a retoucher's crop marks; in grab mode they are the handles you pull.
+export function mark(box, grab = false) {
+  const el = document.createElement('div');
+  el.className = grab ? 'mark grab' : 'mark';
   el.setAttribute('aria-hidden', 'true');
-  el.style.cssText = `left:${(box.x - p) * 100}%;top:${(box.y - p) * 100}%;width:${(box.w + 2 * p) * 100}%;height:${(box.h + 2 * p) * 100}%`;
-  el.innerHTML = '<path d="M62 5C34-1 6 12 2 44c-4 34 24 53 52 53 30 0 47-22 45-51C97 17 72 3 40 5c-8 1-14 3-19 6"/>';
+  for (const at of ['nw', 'ne', 'se', 'sw']) {
+    const c = document.createElement('span');
+    c.className = 'corner ' + at;
+    if (grab) c.dataset.grip = at;
+    el.append(c);
+  }
+  place(el, box);
   return el;
 }
+
+export function place(el, b) {
+  el.style.left = b.x * 100 + '%';
+  el.style.top = b.y * 100 + '%';
+  el.style.width = b.w * 100 + '%';
+  el.style.height = b.h * 100 + '%';
+}
+
+// Everything outside the marked areas goes dim, so the photo shows what will be repainted
+export function hole(boxes) {
+  const n = (v) => (Math.min(1, Math.max(0, v)) * 100).toFixed(3) + '%';
+  let d = '0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%';
+  for (const b of boxes) {
+    const [x1, y1, x2, y2] = [n(b.x), n(b.y), n(b.x + b.w), n(b.y + b.h)];
+    d += `, ${x1} ${y1}, ${x1} ${y2}, ${x2} ${y2}, ${x2} ${y1}, ${x1} ${y1}, 0% 0%`;
+  }
+  return `polygon(evenodd, ${d})`;
+}
+
+export const grip = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
 
 document.addEventListener('input', (e) => {
   const c = e.target.closest?.('.compare');

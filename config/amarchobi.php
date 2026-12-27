@@ -3,7 +3,7 @@
 return [
     'python' => env('PYTHON_PATH'),
     'google_key' => env('GOOGLE_API_KEY'),
-    'version' => '1.1.0',
+    'version' => '1.2.0',
     // 0 means no limit
     'photo_limit' => (int) env('PHOTO_LIMIT', 0),
     'file_limit_mb' => (int) env('FILE_LIMIT_MB', 0),

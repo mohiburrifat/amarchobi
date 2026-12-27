@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.2.0, 27 December 2026
+
+**Fixed**
+- The admin page gave a 500 error on a stock XAMPP install. The disk figure used Laravel's `Number::fileSize()`, which needs PHP's `intl` extension, and XAMPP ships it switched off. Sizes are now worked out in `app/Services/Bytes.php` with no extension needed
+
+**New**
+- Select a logo by dragging a box over it. Boxes can be moved, resized by a corner, nudged with the arrow keys and removed one at a time, up to six on one photo
+- While you select, the photo dims outside your boxes, each box shows its size in pixels, and a loupe follows the pointer so a fingertip does not hide the logo
+- An About page, linked from the top bar and the footer
+
+**Changed**
+- The hand-drawn loop around a logo is now a rectangle with crop-mark corners, the same mark whether the app found the logo or you selected it
+- On a phone the photo in the viewer sits with its controls instead of floating in the middle of the dark, and handles near the frame edge are no longer cut off
+- Escape leaves the selection first and closes the photo only on a second press
+
 ## 1.1.0, 26 December 2026
 
 **Fixed**

@@ -28,25 +28,26 @@
   <div class="stage" id="stage"></div>
   <div class="vfoot">
     <p class="error" id="verror" role="alert" hidden></p>
-    <div id="look" style="display:contents">
+    <div class="panes" id="look">
       <p id="vsub"></p>
       <div class="row">
         <button class="btn red" id="yes">Yes, remove it</button>
         <a class="btn main" id="save">Download</a>
-        <button class="btn" id="circle"></button>
+        <button class="btn" id="choose"></button>
       </div>
     </div>
-    <div id="mark" style="display:contents" hidden>
-      <p>Drag a loop around the logo</p>
-      <div class="row" style="gap:8px 24px">
+    <div class="panes" id="mark" hidden>
+      <p id="marked" aria-live="polite"></p>
+      <div class="row opts">
         <label class="tick"><input type="checkbox" id="same"><span id="samecount"></span></label>
-        <label class="tick"><input type="checkbox" id="whole"><span>Repaint everything inside the loop</span></label>
+        <label class="tick"><input type="checkbox" id="whole"><span>Repaint everything inside the area</span></label>
       </div>
       <div class="row">
         <button class="btn" id="cancel">Cancel</button>
         <button class="btn" id="undo">Undo</button>
         <button class="btn red" id="remove">Remove</button>
       </div>
+      <p class="aside">Drag a corner to resize, drag the middle to move. Up to six areas on one photo</p>
     </div>
   </div>
 </dialog>

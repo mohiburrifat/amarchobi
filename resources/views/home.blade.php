@@ -1,6 +1,7 @@
 @extends('layout')
 @section('title', config('app.name').' · Remove the studio logo from your photos')
 @section('about', 'Paste a folder link or add your photos. The studio logo is found and removed. No account needed.')
+@section('nav')<a class="quiet" href="{{ route('about') }}">About</a>@endsection
 @section('main')
 <div class="hero">
   <div>
@@ -60,8 +61,13 @@
 
 <section class="facts">
   <div><h2>Send the whole folder</h2><p>The logo is the one thing that repeats while the pictures change. With four or more different photos the app can tell it apart from everything else.</p></div>
-  <div><h2>Only have one or two</h2><p>The app circles what looks like a logo and asks you first. You can also circle it yourself, with a finger or a mouse.</p></div>
+  <div><h2>Only have one or two</h2><p>The app marks what looks like a logo and asks you first. You can also drag a box around it yourself, with a finger or a mouse.</p></div>
   <div><h2>What it leaves alone</h2><p>Photos covered edge to edge in watermarks. Those are unpaid proofs or stock pictures, and the studio has to release them.</p></div>
+</section>
+
+<section class="maker">
+  <span>Made by <a href="https://mrrifat.me" rel="noopener">Mohibur Rahman Rifat</a>, who works on image processing</span>
+  <a href="{{ route('about') }}">Why this app exists</a>
 </section>
 @endsection
 @section('credit')
