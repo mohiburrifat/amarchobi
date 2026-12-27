@@ -24,6 +24,7 @@ button { cursor: pointer; }
 /* top and bottom */
 .top { height: 64px; display: flex; align-items: center; justify-content: space-between; }
 .brand { font: 600 20px/1 Bricolage, sans-serif; text-decoration: none; position: relative; padding: 8px 0; }
+.top nav { display: flex; align-items: center; gap: 20px; }
 .quiet { color: var(--soft); font-size: 14px; text-decoration: none; padding: 12px 0; }
 .quiet:hover { color: var(--ink); text-decoration: underline; }
 footer { margin-top: auto; padding: 64px var(--pad) 0; }
@@ -82,13 +83,48 @@ textarea::placeholder { color: var(--muted); }
 .compare:has(input:focus-visible) { outline: 2px solid var(--pencil); outline-offset: 2px; }
 .print .compare { aspect-ratio: 3 / 2; }
 
-/* the grease pencil ring. It only ever means "a logo is here" */
-.ring { position: absolute; pointer-events: none; overflow: visible; }
-.ring path { fill: none; stroke: var(--pencil); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+/* the marked area. It only ever means "a logo is here", found by the app or chosen by you */
+.mark { --tick: 12px; --ink: 3px; position: absolute; pointer-events: none; border: 1px solid var(--pencil); border-radius: 2px; box-shadow: 0 0 0 1px rgba(15, 16, 15, .32), inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.mark .corner { position: absolute; width: var(--tick); height: var(--tick); border: 0 solid var(--pencil); }
+.mark .nw { top: -1px; left: -1px; border-top-width: var(--ink); border-left-width: var(--ink); }
+.mark .ne { top: -1px; right: -1px; border-top-width: var(--ink); border-right-width: var(--ink); }
+.mark .se { bottom: -1px; right: -1px; border-bottom-width: var(--ink); border-right-width: var(--ink); }
+.mark .sw { bottom: -1px; left: -1px; border-bottom-width: var(--ink); border-left-width: var(--ink); }
+.cell .mark { --tick: 6px; --ink: 2px; }
+
+/* the same area, once it is yours to move */
+.mark.grab { pointer-events: auto; cursor: move; touch-action: none; }
+.mark.on { background: rgba(194, 51, 29, .12); }
+.mark.grab .corner { width: 14px; height: 14px; border: 1.5px solid var(--pencil); border-radius: 3px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); }
+.mark.grab .corner::after { content: ""; position: absolute; inset: -11px; }
+.mark.grab .nw { top: -7px; left: -7px; cursor: nwse-resize; }
+.mark.grab .ne { top: -7px; right: -7px; cursor: nesw-resize; }
+.mark.grab .se { bottom: -7px; right: -7px; cursor: nwse-resize; }
+.mark.grab .sw { bottom: -7px; left: -7px; cursor: nesw-resize; }
+.mark .erase { position: absolute; bottom: calc(100% + 8px); right: -1px; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 8px; background: rgba(18, 20, 18, .84); color: #eceeec; pointer-events: auto; transition: background-color .15s var(--ease); }
+.mark .erase:hover { background: var(--pencil); }
+.mark .erase svg { width: 16px; height: 16px; }
+.mark.high .erase { bottom: auto; top: calc(100% + 8px); }
+.mark.low .size { top: auto; bottom: calc(100% + 8px); }
+.mark.low.high .size { top: 4px; bottom: auto; left: 4px; }
+/* the readout hangs outside the box, so it must not catch a drag meant for the photo */
+.mark .size { pointer-events: none; position: absolute; top: calc(100% + 8px); left: -1px; padding: 2px 6px; border-radius: 4px; background: rgba(18, 20, 18, .84); color: #eceeec; font: 500 12px/16px ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* while you are selecting: the photo outside your areas goes dim, and a loupe keeps the logo in sight */
+.compare .dim { position: absolute; inset: 0; z-index: 1; background: rgba(12, 13, 12, .56); pointer-events: none; }
+.compare .mark { z-index: 2; }
+.compare.live .erase { display: none; }
+.compare .glass { position: absolute; z-index: 3; width: 112px; height: 112px; border-radius: 50%; overflow: hidden; pointer-events: none; background-repeat: no-repeat; box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), 0 4px 16px rgba(0, 0, 0, .5); }
+.compare .glass::before, .compare .glass::after { content: ""; position: absolute; background: rgba(255, 255, 255, .5); }
+.compare .glass::before { left: 0; right: 0; top: 50%; height: 1px; }
+.compare .glass::after { top: 0; bottom: 0; left: 50%; width: 1px; }
 
 .facts { display: grid; gap: 32px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
 .facts h2 { font: 500 20px/26px Bricolage, sans-serif; }
 .facts p { margin-top: 8px; color: var(--soft); font-size: 15px; line-height: 23px; max-width: 24rem; }
+.maker { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 22px; }
+.maker a { color: var(--soft); text-underline-offset: 2px; }
+.maker a:hover { color: var(--ink); }
 
 /* one set of photos */
 .head { padding: 24px 0 20px; }
@@ -100,6 +136,7 @@ textarea::placeholder { color: var(--muted); }
 .group:first-child { margin-top: 12px; }
 .group header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
 .group h2 { font: 500 18px/24px Bricolage, sans-serif; }
+.group h2 b { font-weight: 500; }
 .group h2 span { color: var(--muted); font: 400 15px/24px Figtree, sans-serif; margin-left: 6px; font-variant-numeric: tabular-nums; }
 .group header p { color: var(--soft); font-size: 14px; line-height: 20px; max-width: 44rem; }
 .sheet { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -120,10 +157,16 @@ dialog.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) aut
 .viewer .icon svg { width: 20px; height: 20px; }
 .stage { position: relative; min-height: 0; padding: 0 8px; container-type: size; display: grid; place-items: center; }
 .stage .compare { width: min(100cqw - 16px, (100cqh) * var(--ratio)); aspect-ratio: var(--ratio); background: #0f100f; }
-.stage .compare.marking { touch-action: none; cursor: crosshair; }
-.vfoot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); display: grid; gap: 12px; justify-items: center; }
+/* handles and labels sit just outside the box, so they must not be cut off at the frame edge */
+.stage .compare.marking { touch-action: none; cursor: crosshair; overflow: visible; }
+/* a drag that starts just below the photo must not select the words under it */
+.vfoot { padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); display: grid; gap: 12px; justify-items: center; -webkit-user-select: none; user-select: none; }
+.vfoot .error { -webkit-user-select: text; user-select: text; }
+.vfoot .panes { display: contents; }
 .vfoot p { color: #c3c7c3; font-size: 14px; line-height: 20px; text-align: center; max-width: 36rem; }
+.vfoot .aside { color: #8c918c; font-size: 13px; line-height: 18px; }
 .vfoot .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.vfoot .opts { gap: 8px 24px; }
 .viewer .btn { background: #2a2d2a; border-color: transparent; color: #eceeec; }
 .viewer .btn:hover { background: #393d39; }
 .viewer .btn.main { background: #eceeec; color: var(--ink); } .viewer .btn.main:hover { background: #fff; }
@@ -135,7 +178,15 @@ dialog.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) aut
 .page { padding-top: 24px; max-width: 42rem; }
 .page h2 { font: 500 18px/24px Bricolage, sans-serif; margin-top: 28px; }
 .page p { margin-top: 8px; color: var(--soft); }
+.page .lead { margin-top: 12px; color: var(--soft); font-size: 17px; line-height: 26px; }
 .page .btn { margin-top: 24px; }
+
+/* a plain list of facts, label beside value */
+.rows { margin-top: 20px; border-top: 1px solid var(--line); }
+.rows div { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.rows dt { color: var(--muted); font-size: 14px; line-height: 20px; }
+.rows dd { margin: 0; overflow-wrap: anywhere; }
+.rows a { color: inherit; }
 
 /* admin */
 .admin { font-size: 14px; line-height: 20px; }
@@ -173,6 +224,13 @@ td small { display: block; color: var(--muted); font-size: 13px; }
 @media (max-width: 639px) {
   .drop .btn { width: 100%; margin: 0 0 8px; }
   .acts .main { width: 100%; }
+  /* the photo sits near its controls instead of floating in the middle of the dark,
+     with a gap that keeps the handles clear of the footer while marking */
+  .stage { place-items: end center; padding-bottom: min(8dvh, 56px); }
+  .compare .glass { width: 96px; height: 96px; }
+  .viewer .vfoot { border-top: 1px solid rgba(236, 238, 236, .1); }
+  .filters .field, .filters select.field { max-width: none; flex: 1 1 100%; }
+  .filters .btn { flex: 1 1 0; }
   table.stack thead { display: none; }
   table.stack tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
   table.stack td { display: block; padding: 0; border: 0; white-space: normal; min-width: 0; }
@@ -185,6 +243,7 @@ td small { display: block; color: var(--muted); font-size: 13px; }
   .sheet { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
   .facts { grid-template-columns: repeat(3, 1fr); }
   .panel { padding: 20px; }
+  .rows div { grid-template-columns: 160px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; }
 }
 @media (min-width: 960px) {
   .hero { grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); gap: 56px; align-items: center; min-height: calc(100dvh - 64px - 96px); max-height: 860px; padding: 24px 0; }

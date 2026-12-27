@@ -1,4 +1,4 @@
-import { send, ring } from './common.js';
+import { send, mark } from './common.js';
 
 const $ = (s) => document.querySelector(s);
 const panel = $('.panel');
@@ -9,7 +9,7 @@ let mode = 'upload';
 let busy = false;
 
 const demo = $('#demo .old');
-demo.append(ring(JSON.parse(demo.dataset.box)));
+demo.append(mark(JSON.parse(demo.dataset.box)));
 
 const mb = (n) => n < 1073741824 ? Math.max(1, Math.round(n / 1048576)) + ' MB' : (n / 1073741824).toFixed(1) + ' GB';
 const say = (t = '') => { error.textContent = t; error.hidden = !t; };

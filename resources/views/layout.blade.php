@@ -20,6 +20,7 @@
 @hasSection('nofooter')@else
 <footer><div class="wrap">
   <span>Photos are deleted after {{ config('amarchobi.keep_hours') }} hours</span>
+  <a href="{{ route('about') }}">About</a>
   <a href="{{ route('privacy') }}">Privacy and fair use</a>
   @yield('credit')
 </div></footer>

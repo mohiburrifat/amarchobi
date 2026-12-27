@@ -13,7 +13,7 @@ Built with Laravel 12, MySQL and a small Python engine. Made for XAMPP on Window
 - **Takes everything at once.** Thousands of photos, whole folders and ZIP files of any size, in one go
 - **Reads links.** Google Drive folders, Google Photos albums, Dropbox, or direct links to photos
 - **Finds the logo by itself**, in any corner, along an edge or in the centre
-- **Asks when it is unsure.** You can also circle a logo with a finger or a mouse
+- **Asks when it is unsure.** You can also drag a box over a logo with a finger or a mouse, and apply it to every similar photo
 - **Shows before and after** with a line you drag across the photo
 - **Downloads one photo or all of them.** A broken download continues where it stopped
 - **Survives a restart.** Close the computer halfway and it carries on the next time you start it
@@ -80,7 +80,7 @@ They live in `.env`. Run `stop.bat` and `start.bat` after a change.
 
 A studio stamps the same logo in the same place on every photo, while the pictures change. AmarChobi takes the median of the edges across the folder. The pictures cancel out and the logo is what remains. Every photo is then checked for that logo before it is touched, and portrait shots and crops are searched for it at other sizes.
 
-With fewer than four different photos there is nothing to compare, so the app circles lettering near the edges and asks you first.
+With fewer than four different photos there is nothing to compare, so the app marks lettering near the edges and asks you first.
 
 The [MI-GAN](https://github.com/Picsart-AI-Research/MI-GAN) network then repaints only the logo's pixels. Files keep their size, color profile and metadata, including any photographer credit.
 
